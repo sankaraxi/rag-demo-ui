@@ -1,0 +1,8 @@
+# Tested with Python 3.11 and 3.12
+langchain-core==1.9.7
+langchain-ollama==1.2.0
+langchain-chroma==1.2.0
+langchain-text-splitters==1.2.0
+chromadb==1.5.9
+pypdf==7.4.2
+streamlit==1.69.0
