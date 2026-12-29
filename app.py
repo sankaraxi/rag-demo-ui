@@ -3,15 +3,15 @@ import streamlit as st
 import rag
 
 SAMPLES = [
-    "What is the waiting period for pre-existing diseases?",
-    "How much is paid for an ambulance?",
-    "Is gym membership covered?",
+    "What is the default reporting interval on firmware 2.x?",
+    "What does error code E07 mean?",
+    "How do I calibrate the soil probe?",
 ]
 
-st.set_page_config(page_title="Health Policy Chat", page_icon="🏥")
+st.set_page_config(page_title="AgriSense Manual Chat", page_icon="🌱")
 
 
-@st.cache_resource(show_spinner="Loading the policy document...")
+@st.cache_resource(show_spinner="Loading the AgriSense manual...")
 def load():
     return rag.setup()
 
@@ -24,8 +24,8 @@ def show_sources(sources):
             st.text(text)
 
 
-st.title("🏥 Health Policy Chat")
-st.caption("Ask about the sample family health plan. Runs locally with Ollama.")
+st.title("🌱 AgriSense Manual Chat")
+st.caption("Ask about the AgriSense AS-200 soil sensor. Runs locally with Ollama.")
 
 messages = st.session_state.setdefault("messages", [])
 
@@ -54,7 +54,7 @@ if question:
     with st.chat_message("assistant"):
         try:
             retriever, llm = load()
-            with st.spinner("Searching the policy..."):
+            with st.spinner("Searching the manual..."):
                 reply, found = rag.answer(question, retriever, llm)
         except Exception as error:
             st.error(f"Could not get an answer. Is Ollama running?\n\n{error}")

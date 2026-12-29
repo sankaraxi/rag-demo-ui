@@ -1,4 +1,4 @@
-# RAG: chat with a health insurance PDF, using LangChain and Ollama
+# RAG: chat with a device manual PDF, using LangChain and Ollama
 from pathlib import Path
 from pypdf import PdfReader
 from langchain_core.documents import Document
@@ -7,7 +7,7 @@ from langchain_ollama import ChatOllama, OllamaEmbeddings
 from langchain_chroma import Chroma
 
 FOLDER = Path(__file__).parent  # the folder that holds this file
-PROMPT = """You answer questions about an insurance policy.
+PROMPT = """You answer questions about the AgriSense AS-200 soil sensor manual.
 Rules:
 1. Answer only from the context.
 2. If the answer is not there, say:
@@ -54,7 +54,7 @@ def ask(question, retriever, llm):
     print(f"Source pages searched: {pages}")
 
 def setup():
-    pages = load_pdf(FOLDER / "sample_family_health_plan.pdf")
+    pages = load_pdf(FOLDER / "AgriSense.pdf")
     chunks = split_into_chunks(pages)
     retriever = get_retriever(build_index(chunks))
     llm = ChatOllama(model="qwen3.5:0.8b",
@@ -63,10 +63,10 @@ def setup():
 
 def main():
     retriever, llm = setup()
-    ask("What is the waiting period for pre-existing diseases?",
+    ask("What is the default reporting interval on firmware 2.x?",
         retriever, llm)
-    ask("How much is paid for an ambulance?", retriever, llm)
-    ask("Is gym membership covered?", retriever, llm)
+    ask("What does error code E07 mean?", retriever, llm)
+    ask("How do I calibrate the soil probe?", retriever, llm)
     while question := input("\nYour question (Enter to stop): "):
         ask(question, retriever, llm)
 
